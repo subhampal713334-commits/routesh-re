@@ -1,59 +1,72 @@
-# RouteShare 🚗
+# RouteShare
 
-RouteShare is a modern, mobile-first ride-sharing application designed for the Indian context. It connects daily commuters with verified drivers, making travel affordable and eco-friendly.
+A React ride-sharing application with ride discovery, profile, and chat interfaces. The repository contains a Vite frontend and Supabase client integration.
 
-## ✨ Features
+> This account contains several near-duplicate RouteShare repositories. This README documents this repository only; compare the variants before choosing a canonical project or pinning it.
 
-- **Smart Search**: AI-powered search (e.g., "Bike to Cyber Hub") using Google Gemini.
-- **Ride Matching**: Filter by vehicle type, origin, and destination.
-- **Real-time Chat**: Integrated messaging system between drivers and passengers.
-- **User Profiles**: Custom avatars, ratings, and verified badges.
-- **Responsive UI**: Built with a mobile-first approach using Tailwind CSS and Framer Motion.
+## Features in the source
 
-## 🛠️ Tech Stack
+- Browse and search rides, including parsing basic “from … to …” and vehicle-type query patterns
+- Ride, profile, rating, and chat interfaces
+- Supabase client integration for authentication and application data
+- Responsive UI components with motion effects
 
-- **Frontend**: React 18, Vite
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Backend**: Supabase (Auth & Database)
-- **AI**: Google GenAI SDK (Gemini 2.5)
+The search parser in `services/ai.ts` uses local string matching; this repository's `package.json` does not include the Google GenAI SDK. The previous Gemini-powered search description has therefore been removed.
 
-## 🚀 Setup & Installation
+## Technology
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/yourusername/routeshare.git
-    cd routeshare
-    ```
+- React 18 and TypeScript
+- Vite
+- Supabase JavaScript client
+- Framer Motion and Lucide React
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+## Run locally
 
-3.  **Environment Variables**
-    Create a `.env` file in the root directory (for local dev) or set them in Vercel:
-    ```env
-    # Google Gemini API Key
-    VITE_API_KEY=your_google_api_key_here
-    
-    # Supabase Configuration
-    VITE_SUPABASE_URL=your_supabase_url
-    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-    ```
+### Prerequisites
 
-4.  **Run Locally**
-    ```bash
-    npm run dev
-    ```
+- Node.js and npm
+- A Supabase project configured for the application
 
-## 📂 Project Structure
+Clone this repository and install its dependencies:
 
-- `/components`: Reusable UI components (RideCard, ChatInterface, etc.)
-- `/services`: API integrations (Supabase, Google AI)
-- `/types`: TypeScript definitions
+```bash
+git clone https://github.com/subhampal713334-commits/routesh-re.git
+cd routesh-re
+npm ci
+```
 
-## 📄 License
+Create a root `.env` file with a Supabase URL and publishable client key for a project you control:
 
-MIT License
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+The Vite configuration maps these values for the browser-side Supabase client. The source also contains fallback client configuration; verify that your local setup uses your intended Supabase project. Never put a Supabase service-role key or other server secret in a browser application.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+To create and preview a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Repository layout
+
+```text
+components/   Ride, chat, profile, and interaction UI
+services/     Supabase data access and local search/geocoding helpers
+App.tsx       Main application flow
+types.ts      Application types
+vite.config.ts
+```
+
+## Current documentation gaps
+
+There are no screenshots or automated tests in this repository, and no production deployment URL is documented. Add screenshots and deployment details only after verifying the running application and its backend configuration.
